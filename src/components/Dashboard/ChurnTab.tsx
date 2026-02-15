@@ -39,9 +39,9 @@ export default function ChurnTab({ data }: Props) {
           </p>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatPercent(v as number)} />
               <Area type="monotone" dataKey="logoChurnRate" stroke="#EF4444" fill="#EF4444" fillOpacity={0.1} strokeWidth={2} name="Logo Churn %" />
             </AreaChart>
@@ -55,9 +55,9 @@ export default function ChurnTab({ data }: Props) {
           </p>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatPercent(v as number)} />
               <Area type="monotone" dataKey="revenueChurnRate" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.1} strokeWidth={2} name="Rev Churn %" />
             </AreaChart>
@@ -71,13 +71,13 @@ export default function ChurnTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Net vs Gross Revenue Retention</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#6B7280" domain={['auto', 'auto']} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} stroke="#64748B" domain={['auto', 'auto']} />
               <Tooltip formatter={(v) => formatPercent(v as number)} />
               <Legend />
-              <Line type="monotone" dataKey="netRevenueRetention" stroke="#CFB40B" strokeWidth={2} dot={false} name="Net Revenue Retention" />
-              <Line type="monotone" dataKey="grossRevenueRetention" stroke="#5F3912" strokeWidth={2} dot={false} name="Gross Revenue Retention" />
+              <Line type="monotone" dataKey="netRevenueRetention" stroke="#6366F1" strokeWidth={2} dot={false} name="Net Revenue Retention" />
+              <Line type="monotone" dataKey="grossRevenueRetention" stroke="#8B5CF6" strokeWidth={2} dot={false} name="Gross Revenue Retention" />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -86,9 +86,9 @@ export default function ChurnTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Churned Customers vs New Customers</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip />
               <Legend />
               <Bar dataKey="newCustomers" fill="#10B981" name="New Customers" radius={[2, 2, 0, 0]} />
@@ -103,9 +103,9 @@ export default function ChurnTab({ data }: Props) {
         <h3 className="text-sm font-semibold text-text mb-4">Churned MRR vs Contraction MRR</h3>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
             <Tooltip formatter={(v) => formatCurrency(v as number)} />
             <Legend />
             <Bar dataKey="churnedMRR" fill="#EF4444" name="Churned MRR" radius={[2, 2, 0, 0]} />

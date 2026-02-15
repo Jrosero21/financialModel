@@ -40,10 +40,10 @@ export default function RevenueTab({ data }: Props) {
     <div>
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <KPICard title="MRR" value={formatCurrency(latest.mrr)} change={mrrChange} changeLabel="vs last mo" icon={DollarSign} accent="gold" />
-        <KPICard title="ARR" value={formatCurrency(latest.arr)} icon={CreditCard} accent="brown" />
+        <KPICard title="MRR" value={formatCurrency(latest.mrr)} change={mrrChange} changeLabel="vs last mo" icon={DollarSign} accent="primary" />
+        <KPICard title="ARR" value={formatCurrency(latest.arr)} icon={CreditCard} accent="navy" />
         <KPICard title="Net New MRR" value={formatCurrency(latest.netNewMRR)} icon={TrendingUp} accent={latest.netNewMRR > 0 ? 'success' : 'danger'} />
-        <KPICard title="Total Revenue (Period)" value={formatCurrency(totalRevenue)} icon={Layers} accent="gold" />
+        <KPICard title="Total Revenue (Period)" value={formatCurrency(totalRevenue)} icon={Layers} accent="primary" />
       </div>
 
       {/* MRR & ARR */}
@@ -52,11 +52,11 @@ export default function RevenueTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">MRR Trend</h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Area type="monotone" dataKey="mrr" stroke="#CFB40B" fill="#CFB40B" fillOpacity={0.15} strokeWidth={2} name="MRR" />
+              <Area type="monotone" dataKey="mrr" stroke="#6366F1" fill="#6366F1" fillOpacity={0.15} strokeWidth={2} name="MRR" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -65,11 +65,11 @@ export default function RevenueTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">ARR Trend</h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Area type="monotone" dataKey="arr" stroke="#5F3912" fill="#5F3912" fillOpacity={0.15} strokeWidth={2} name="ARR" />
+              <Area type="monotone" dataKey="arr" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.15} strokeWidth={2} name="ARR" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -81,11 +81,11 @@ export default function RevenueTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">MRR by Plan (Active Stripe Subs)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={planData} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis type="number" tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis type="category" dataKey="plan" tick={{ fontSize: 11 }} stroke="#6B7280" width={80} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis type="number" tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis type="category" dataKey="plan" tick={{ fontSize: 11 }} stroke="#64748B" width={80} />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Bar dataKey="mrr" fill="#CFB40B" name="MRR" radius={[0, 4, 4, 0]} />
+              <Bar dataKey="mrr" fill="#6366F1" name="MRR" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -100,7 +100,7 @@ export default function RevenueTab({ data }: Props) {
                 active: 'bg-success',
                 canceled: 'bg-danger',
                 past_due: 'bg-warning',
-                trialing: 'bg-gold',
+                trialing: 'bg-primary',
               };
               return (
                 <div key={status}>
@@ -109,7 +109,7 @@ export default function RevenueTab({ data }: Props) {
                     <span className="text-text-secondary">{count} ({pct.toFixed(1)}%)</span>
                   </div>
                   <div className="w-full h-2 bg-offwhite rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full ${colors[status] || 'bg-gold'}`} style={{ width: `${pct}%` }} />
+                    <div className={`h-full rounded-full ${colors[status] || 'bg-primary'}`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -123,15 +123,15 @@ export default function RevenueTab({ data }: Props) {
         <h3 className="text-sm font-semibold text-text mb-4">Net New MRR Components</h3>
         <ResponsiveContainer width="100%" height={280}>
           <ComposedChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
             <Tooltip formatter={(v) => formatCurrency(v as number)} />
             <Legend />
-            <Bar dataKey="newMRR" fill="#CFB40B" name="New" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="newMRR" fill="#6366F1" name="New" radius={[2, 2, 0, 0]} />
             <Bar dataKey="expansionMRR" fill="#10B981" name="Expansion" radius={[2, 2, 0, 0]} />
             <Bar dataKey="churnedMRR" fill="#EF4444" name="Churned" radius={[2, 2, 0, 0]} />
-            <Line type="monotone" dataKey="netNewMRR" stroke="#5F3912" strokeWidth={2} dot={false} name="Net New" />
+            <Line type="monotone" dataKey="netNewMRR" stroke="#8B5CF6" strokeWidth={2} dot={false} name="Net New" />
           </ComposedChart>
         </ResponsiveContainer>
       </div>

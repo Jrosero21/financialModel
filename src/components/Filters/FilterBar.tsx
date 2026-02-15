@@ -33,7 +33,7 @@ export default function FilterBar({
     <div className="bg-white border border-border rounded-xl p-4 mb-6">
       <div className="flex items-center gap-6 flex-wrap">
         <div className="flex items-center gap-2 text-sm font-semibold text-text">
-          <Filter className="w-4 h-4 text-gold" />
+          <Filter className="w-4 h-4 text-primary" />
           Filters
         </div>
 
@@ -45,7 +45,7 @@ export default function FilterBar({
               onClick={() => onDatePreset(p.value)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all border-none cursor-pointer ${
                 filters.dateRange.start.includes('2024') && p.value === 'all'
-                  ? 'bg-gold text-white shadow-sm'
+                  ? 'bg-primary text-white shadow-sm'
                   : 'bg-transparent text-text-secondary hover:text-text hover:bg-white'
               }`}
             >
@@ -60,14 +60,14 @@ export default function FilterBar({
             type="month"
             value={filters.dateRange.start}
             onChange={e => onDateRange(e.target.value, filters.dateRange.end)}
-            className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-gold"
+            className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-primary"
           />
           <span className="text-text-secondary text-xs">to</span>
           <input
             type="month"
             value={filters.dateRange.end}
             onChange={e => onDateRange(filters.dateRange.start, e.target.value)}
-            className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-gold"
+            className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-primary"
           />
         </div>
 
@@ -75,7 +75,7 @@ export default function FilterBar({
         <select
           value={filters.product}
           onChange={e => onProduct(e.target.value)}
-          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-gold cursor-pointer"
+          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-primary cursor-pointer"
         >
           <option value="all">All Products</option>
           {productOptions.map(p => (
@@ -87,7 +87,7 @@ export default function FilterBar({
         <select
           value={filters.plan}
           onChange={e => onPlan(e.target.value)}
-          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-gold cursor-pointer"
+          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-primary cursor-pointer"
         >
           <option value="all">All Plans</option>
           {planOptions.map(p => (
@@ -99,7 +99,7 @@ export default function FilterBar({
         <select
           value={filters.source}
           onChange={e => onSource(e.target.value as FilterState['source'])}
-          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-gold cursor-pointer"
+          className="px-3 py-1.5 text-xs border border-border rounded-lg bg-white text-text focus:outline-none focus:border-primary cursor-pointer"
         >
           <option value="all">All Sources</option>
           <option value="stripe">Stripe</option>

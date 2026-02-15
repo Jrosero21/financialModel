@@ -36,9 +36,9 @@ export default function CACTab({ data }: Props) {
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <KPICard title="Current CAC" value={formatCurrency(latest.cac)} change={-cacChange} changeLabel="vs last mo" icon={DollarSign} accent={cacChange < 0 ? 'success' : 'danger'} />
-        <KPICard title="Avg CAC (Period)" value={formatCurrency(avgCAC)} icon={Target} accent="brown" />
+        <KPICard title="Avg CAC (Period)" value={formatCurrency(avgCAC)} icon={Target} accent="navy" />
         <KPICard title="CAC Payback" value={`${cacPayback.toFixed(1)} mo`} icon={TrendingDown} accent={cacPayback < 12 ? 'success' : 'danger'} />
-        <KPICard title="New Customers (Period)" value={totalNewCustomers.toString()} icon={Users} accent="gold" />
+        <KPICard title="New Customers (Period)" value={totalNewCustomers.toString()} icon={Users} accent="primary" />
       </div>
 
       {/* CAC Trend */}
@@ -48,9 +48,9 @@ export default function CACTab({ data }: Props) {
           <p className="text-xs text-text-secondary mb-4">Average: {formatCurrency(avgCAC)} | Lower is better</p>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
               <Area type="monotone" dataKey="cac" fill="#EF4444" fillOpacity={0.08} stroke="none" />
               <Line type="monotone" dataKey="cac" stroke="#EF4444" strokeWidth={2} dot={false} name="CAC" />
@@ -63,11 +63,11 @@ export default function CACTab({ data }: Props) {
           <p className="text-xs text-text-secondary mb-4">Months to recover acquisition cost | Target: &lt;12 months</p>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={efficiencyData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => `${v}mo`} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => `${v}mo`} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => `${v} months`} />
-              <Bar dataKey="cacPaybackMonths" fill="#CFB40B" name="Payback Months" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="cacPaybackMonths" fill="#6366F1" name="Payback Months" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -79,14 +79,14 @@ export default function CACTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Marketing Spend vs New Customers</h3>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis yAxisId="left" tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis yAxisId="left" tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip />
               <Legend />
-              <Bar yAxisId="left" dataKey="marketing" fill="#5F3912" name="Marketing Spend" radius={[2, 2, 0, 0]} />
-              <Line yAxisId="right" type="monotone" dataKey="newCustomers" stroke="#CFB40B" strokeWidth={2} name="New Customers" />
+              <Bar yAxisId="left" dataKey="marketing" fill="#8B5CF6" name="Marketing Spend" radius={[2, 2, 0, 0]} />
+              <Line yAxisId="right" type="monotone" dataKey="newCustomers" stroke="#6366F1" strokeWidth={2} name="New Customers" />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -96,11 +96,11 @@ export default function CACTab({ data }: Props) {
           <p className="text-xs text-text-secondary mb-4">Total marketing: {formatCurrency(totalMarketing)}</p>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={efficiencyData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Bar dataKey="marketingPerCustomer" fill="#8B5E3C" name="Cost per Customer" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="marketingPerCustomer" fill="#06B6D4" name="Cost per Customer" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -111,12 +111,12 @@ export default function CACTab({ data }: Props) {
         <h3 className="text-sm font-semibold text-text mb-4">LTV vs CAC Comparison</h3>
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#F2F2F2" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B7280" />
-            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#6B7280" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
+            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
             <Tooltip formatter={(v) => formatCurrency(v as number)} />
             <Legend />
-            <Line type="monotone" dataKey="ltv" stroke="#CFB40B" strokeWidth={2} dot={false} name="LTV" />
+            <Line type="monotone" dataKey="ltv" stroke="#6366F1" strokeWidth={2} dot={false} name="LTV" />
             <Line type="monotone" dataKey="cac" stroke="#EF4444" strokeWidth={2} dot={false} name="CAC" />
           </LineChart>
         </ResponsiveContainer>

@@ -7,15 +7,15 @@ interface KPICardProps {
   change?: number;
   changeLabel?: string;
   icon: LucideIcon;
-  accent?: 'gold' | 'success' | 'danger' | 'brown';
+  accent?: 'primary' | 'success' | 'danger' | 'navy';
 }
 
-export default function KPICard({ title, value, change, changeLabel, icon: Icon, accent = 'gold' }: KPICardProps) {
+export default function KPICard({ title, value, change, changeLabel, icon: Icon, accent = 'primary' }: KPICardProps) {
   const accentClasses = {
-    gold: 'bg-gold/10 text-gold',
+    primary: 'bg-primary/10 text-primary',
     success: 'bg-success/10 text-success',
     danger: 'bg-danger/10 text-danger',
-    brown: 'bg-brown/10 text-brown',
+    navy: 'bg-navy/10 text-navy',
   };
 
   return (

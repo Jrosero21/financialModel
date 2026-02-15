@@ -34,7 +34,7 @@ function App() {
       <div className="flex-1 ml-64">
         <Header title={title} subtitle={subtitle} />
 
-        <main className="p-8">
+        <div className="sticky top-0 z-10 px-8 pt-4 pb-0 bg-offwhite">
           <FilterBar
             filters={filters}
             onDatePreset={setDatePreset}
@@ -44,7 +44,9 @@ function App() {
             onSource={setSource}
             onReset={resetFilters}
           />
+        </div>
 
+        <main className="p-8 pt-0">
           {activeTab === 'overview' && <OverviewTab data={filteredData} />}
           {activeTab === 'churn' && <ChurnTab data={filteredData} />}
           {activeTab === 'ltv' && <LTVTab data={filteredData} />}
