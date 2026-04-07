@@ -4,6 +4,7 @@ import { productOptions, planOptions } from '../../data/mockData';
 
 interface FilterBarProps {
   filters: FilterState;
+  activePreset: DateRangePreset | null;
   onDatePreset: (preset: DateRangePreset) => void;
   onDateRange: (start: string, end: string) => void;
   onProduct: (product: string) => void;
@@ -22,6 +23,7 @@ const presets: { label: string; value: DateRangePreset }[] = [
 
 export default function FilterBar({
   filters,
+  activePreset,
   onDatePreset,
   onDateRange,
   onProduct,
@@ -44,7 +46,7 @@ export default function FilterBar({
               key={p.value}
               onClick={() => onDatePreset(p.value)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all border-none cursor-pointer ${
-                filters.dateRange.start.includes('2024') && p.value === 'all'
+                activePreset === p.value
                   ? 'bg-primary text-white shadow-sm'
                   : 'bg-transparent text-text-secondary hover:text-text hover:bg-white'
               }`}

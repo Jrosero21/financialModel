@@ -5,13 +5,19 @@ import { DollarSign, Users, TrendingDown, TrendingUp, Wallet, Target } from 'luc
 import KPICard from './KPICard';
 import type { MonthlyMetrics } from '../../types';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
+import { C } from '../../utils/colors';
 
 interface Props {
   data: MonthlyMetrics[];
 }
 
 export default function OverviewTab({ data }: Props) {
-  if (data.length === 0) return <p className="text-text-secondary">No data for selected filters.</p>;
+  if (data.length === 0) return (
+    <div className="flex flex-col items-center justify-center py-24 text-center">
+      <p className="text-text-secondary text-sm">No data for the selected date range.</p>
+      <p className="text-text-secondary text-xs mt-1">Try adjusting or resetting your filters.</p>
+    </div>
+  );
 
   const latest = data[data.length - 1];
   const prev = data.length > 1 ? data[data.length - 2] : latest;
@@ -37,11 +43,11 @@ export default function OverviewTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Monthly Recurring Revenue</h3>
           <ResponsiveContainer width="100%" height={280}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Area type="monotone" dataKey="mrr" stroke="#6366F1" fill="#6366F1" fillOpacity={0.15} strokeWidth={2} name="MRR" />
+              <Area type="monotone" dataKey="mrr" stroke={C.primary} fill={C.primary} fillOpacity={0.15} strokeWidth={2} name="MRR" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -51,11 +57,11 @@ export default function OverviewTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Customer Growth</h3>
           <ResponsiveContainer width="100%" height={280}>
             <AreaChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip />
-              <Area type="monotone" dataKey="totalCustomers" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.15} strokeWidth={2} name="Customers" />
+              <Area type="monotone" dataKey="totalCustomers" stroke={C.purple} fill={C.purple} fillOpacity={0.15} strokeWidth={2} name="Customers" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -68,14 +74,14 @@ export default function OverviewTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Net New MRR Breakdown</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
               <Legend />
-              <Bar dataKey="newMRR" fill="#6366F1" name="New" radius={[2, 2, 0, 0]} />
-              <Bar dataKey="expansionMRR" fill="#10B981" name="Expansion" radius={[2, 2, 0, 0]} />
-              <Bar dataKey="churnedMRR" fill="#EF4444" name="Churned" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="newMRR" fill={C.primary} name="New" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="expansionMRR" fill={C.success} name="Expansion" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="churnedMRR" fill={C.danger} name="Churned" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -85,15 +91,15 @@ export default function OverviewTab({ data }: Props) {
           <h3 className="text-sm font-semibold text-text mb-4">Monthly Expenses</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
               <Legend />
-              <Bar dataKey="payroll" stackId="a" fill="#8B5CF6" name="Payroll" />
-              <Bar dataKey="marketing" stackId="a" fill="#6366F1" name="Marketing" />
-              <Bar dataKey="software" stackId="a" fill="#06B6D4" name="Software" />
-              <Bar dataKey="other" stackId="a" fill="#A78BFA" name="Other" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="payroll" stackId="a" fill={C.purple} name="Payroll" />
+              <Bar dataKey="marketing" stackId="a" fill={C.primary} name="Marketing" />
+              <Bar dataKey="software" stackId="a" fill={C.cyan} name="Software" />
+              <Bar dataKey="other" stackId="a" fill={C.primaryLight} name="Other" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

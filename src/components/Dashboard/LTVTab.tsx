@@ -6,13 +6,19 @@ import { Users, DollarSign, Target, TrendingUp } from 'lucide-react';
 import KPICard from './KPICard';
 import type { MonthlyMetrics } from '../../types';
 import { formatCurrency } from '../../utils/formatters';
+import { C } from '../../utils/colors';
 
 interface Props {
   data: MonthlyMetrics[];
 }
 
 export default function LTVTab({ data }: Props) {
-  if (data.length === 0) return <p className="text-text-secondary">No data for selected filters.</p>;
+  if (data.length === 0) return (
+    <div className="flex flex-col items-center justify-center py-24 text-center">
+      <p className="text-text-secondary text-sm">No data for the selected date range.</p>
+      <p className="text-text-secondary text-xs mt-1">Try adjusting or resetting your filters.</p>
+    </div>
+  );
 
   const latest = data[data.length - 1];
   const prev = data.length > 1 ? data[data.length - 2] : latest;
@@ -36,12 +42,12 @@ export default function LTVTab({ data }: Props) {
           <p className="text-xs text-text-secondary mb-4">Average LTV: {formatCurrency(avgLTV)}</p>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip formatter={(v) => formatCurrency(v as number)} />
-              <Area type="monotone" dataKey="ltv" fill="#6366F1" fillOpacity={0.1} stroke="none" />
-              <Line type="monotone" dataKey="ltv" stroke="#6366F1" strokeWidth={2} dot={false} name="LTV" />
+              <Area type="monotone" dataKey="ltv" fill={C.primary} fillOpacity={0.1} stroke="none" />
+              <Line type="monotone" dataKey="ltv" stroke={C.primary} strokeWidth={2} dot={false} name="LTV" />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -51,11 +57,11 @@ export default function LTVTab({ data }: Props) {
           <p className="text-xs text-text-secondary mb-4">Target: 3x+ | Below 3x indicates poor unit economics</p>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-              <YAxis tickFormatter={v => `${v}x`} tick={{ fontSize: 11 }} stroke="#64748B" />
+              <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+              <YAxis tickFormatter={v => `${v}x`} tick={{ fontSize: 11 }} stroke={C.axis} />
               <Tooltip formatter={(v) => `${v}x`} />
-              <Bar dataKey="ltvCacRatio" fill="#6366F1" name="LTV:CAC" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="ltvCacRatio" fill={C.primary} name="LTV:CAC" radius={[4, 4, 0, 0]} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -66,14 +72,14 @@ export default function LTVTab({ data }: Props) {
         <h3 className="text-sm font-semibold text-text mb-4">LTV vs CAC Over Time</h3>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+            <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
             <Tooltip formatter={(v) => formatCurrency(v as number)} />
             <Legend />
-            <Line type="monotone" dataKey="ltv" stroke="#6366F1" strokeWidth={2} dot={false} name="LTV" />
-            <Line type="monotone" dataKey="cac" stroke="#EF4444" strokeWidth={2} dot={false} name="CAC" />
-            <Line type="monotone" dataKey="arpu" stroke="#8B5CF6" strokeWidth={2} dot={false} name="ARPU" />
+            <Line type="monotone" dataKey="ltv" stroke={C.primary} strokeWidth={2} dot={false} name="LTV" />
+            <Line type="monotone" dataKey="cac" stroke={C.danger} strokeWidth={2} dot={false} name="CAC" />
+            <Line type="monotone" dataKey="arpu" stroke={C.purple} strokeWidth={2} dot={false} name="ARPU" />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -83,11 +89,11 @@ export default function LTVTab({ data }: Props) {
         <h3 className="text-sm font-semibold text-text mb-4">Average Revenue Per User (ARPU)</h3>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#64748B" />
-            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke="#64748B" />
+            <CartesianGrid strokeDasharray="3 3" stroke={C.grid} />
+            <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke={C.axis} />
+            <YAxis tickFormatter={v => formatCurrency(v)} tick={{ fontSize: 11 }} stroke={C.axis} />
             <Tooltip formatter={(v) => formatCurrency(v as number)} />
-            <Bar dataKey="arpu" fill="#8B5CF6" name="ARPU" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="arpu" fill={C.purple} name="ARPU" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -23,7 +23,19 @@ const tabConfig: Record<string, { title: string; subtitle: string }> = {
 
 function App() {
   const [activeTab, setActiveTab] = useState('overview');
-  const { filters, filteredData, setDatePreset, setDateRange, setProduct, setPlan, setSource, resetFilters } = useFilters();
+  const {
+    filters,
+    activePreset,
+    filteredData,
+    filteredSubscriptions,
+    filteredTransactions,
+    setDatePreset,
+    setDateRange,
+    setProduct,
+    setPlan,
+    setSource,
+    resetFilters,
+  } = useFilters();
 
   const { title, subtitle } = tabConfig[activeTab] || tabConfig.overview;
 
@@ -37,6 +49,7 @@ function App() {
         <div className="sticky top-0 z-10 px-8 pt-4 pb-0 bg-offwhite">
           <FilterBar
             filters={filters}
+            activePreset={activePreset}
             onDatePreset={setDatePreset}
             onDateRange={setDateRange}
             onProduct={setProduct}
@@ -52,8 +65,8 @@ function App() {
           {activeTab === 'ltv' && <LTVTab data={filteredData} />}
           {activeTab === 'expansion' && <ExpansionTab data={filteredData} />}
           {activeTab === 'cac' && <CACTab data={filteredData} />}
-          {activeTab === 'revenue' && <RevenueTab data={filteredData} />}
-          {activeTab === 'cash' && <CashTab data={filteredData} />}
+          {activeTab === 'revenue' && <RevenueTab data={filteredData} subscriptions={filteredSubscriptions} />}
+          {activeTab === 'cash' && <CashTab data={filteredData} transactions={filteredTransactions} />}
         </main>
       </div>
     </div>

@@ -25,7 +25,6 @@ export interface MonthlyMetrics {
   arpu: number;
   // Expansion
   expansionRate: number;
-  expansionRevenue: number;
   // Cash
   cashBalance: number;
   burnRate: number;
